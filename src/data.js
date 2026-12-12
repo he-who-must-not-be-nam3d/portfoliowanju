@@ -1,15 +1,16 @@
 // Edit this file to update the site. No other file needs to change.
-// Optional: drop a portrait at public/photo.jpg and it appears in the hero.
+// Avatar: put an image in /public and set `photo` below. Use "" to show initials.
 
 export const profile = {
   name: "Thairu Samuel Wanjuri",
+  first: "Samuel",
   initials: "SW",
   photo: "/Photo.png",
   title: "Full Stack developer and IT student",
   status: "Open to internships and junior roles",
   headline: "I build systems that hold up in production.",
   intro:
-    "I am a fourth-year Information Technology student at The Cooperative University of Kenya with a Django certificate. I build multi-tenant portals, background services and reporting tools, and I deploy them myself.",
+    "I am a fourth-year Information Technology student at The Cooperative University of Kenya with a Django certificate. I build full stack systems with Django, Flask, React and Next.js, and WordPress websites for clients.",
   location: "Ongata Rongai, Kenya",
   email: "wanjurisamuel@gmail.com",
   phone: "+254793578719",
@@ -19,78 +20,124 @@ export const profile = {
   cv: "#",
 };
 
-export const about = [
-  "I study Information Technology at The Cooperative University of Kenya, and I have a certificate in Django Web development from eMobilis Institute. Most of my practical work is in Django and React, from data models and permissions to deployment on a Linux server.",
-  "My strongest project is a device management portal for breathalyser hardware for the company Alcoblow Solutions Limited. It taught me to think about tenant isolation, ingestion pipelines that must not lose data, and the reporting that customers actually ask for.",
-  "Before Django I built with PHP, Laravel, JavaScript and CSS, and I now use React for front ends.",
+// Hero map: the kinds of work I do. Hover or tap a step.
+export const buildMap = [
+  { label: "WordPress websites", text: "Websites for tour operators and other businesses, designed and built in WordPress." },
+  { label: "Django systems", text: "Back ends and admin portals, including a school management system and a device management portal." },
+  { label: "Flask and React", text: "A school management system with a Flask back end and a React front end." },
+  { label: "Django and Next.js", text: "A travel booking system for a safari transport company, currently in development." },
+  { label: "Deployment", text: "I deploy on Linux servers with Nginx, Gunicorn and systemd." },
 ];
 
-export const focus = [
-  {
-    title: "Multi-tenant web portals",
-    text: "System applications where each organization only sees its own data, with roles, audit logs and branding.",
-    points: ["Tenant-scoped querysets", "Role-based access", "Activity logging"],
-  },
-  {
-    title: "Ingestion and background services",
-    text: "Services that accept data from devices, validate it and store it reliably, separate from the web app.",
-    points: ["asyncio receivers", "Validation and deduplication", "Review queues for exceptions"],
-  },
-  {
-    title: "Reports and deployment",
-    text: "Exports people can use, and releases that can be rolled back.",
-    points: ["CSV reports", "Scripted deploys with backups", "Nginx, Gunicorn, systemd"],
-  },
-];
-
-export const featured = {
-  title: "Alcoblow Device Management Portal",
-  tag: "Private project",
-  summary:
-    "A multi-tenant system for managing Z5 breathalyser devices. Organizations register devices, collect readings automatically, review exceptions and export reports, and each organization only sees its own data.",
-  stack: ["Python", "Django 5.2", "asyncio", "MySQL / MariaDB", "Gunicorn", "Bootstrap 5", "Chart.js", "OpenLiteSpeed", "systemd"],
-  parts: [
-    {
-      name: "Django web portal",
-      text: "Super admins and customer accounts manage organizations, users, devices, employees, readings, reports, communications and branding.",
-    },
-    {
-      name: "Independent device receiver",
-      text: "A separate asyncio service that accepts device uploads, validates the serial number, authentication and account, normalizes and classifies each reading, links it to an employee and suppresses duplicates. It shares only the database with the portal.",
-    },
-  ],
-  highlights: [
-    "Customer views start from a tenant-scoped queryset, and readings belong to the account that owned the device at receipt.",
-    "Review queue for unmatched, ambiguous and duplicate readings.",
-    "Employee and reading reports with CSV export.",
-    "SMTP notifications with Fernet-encrypted credentials at rest.",
-    "Activity log for logins, terms acceptance and user actions.",
-    "Deploy script: backup, migrate, collectstatic, restart, health check.",
-  ],
-};
-
+// Each card opens a dialog. Add `link` to show a "Visit" button.
 export const projects = [
   {
-    title: "Moviehub",
-    text: "A movie recommendation system for browsing movies and watching trailers.",
-    stack: ["PHP", "JavaScript", "CSS"],
-    href: "https://github.com/he-who-must-not-be-nam3d/Moviehub",
+    area: "School management",
+    title: "TPS School Management System",
+    client: "The Pinacle School",
+    status: "",
+    visual: "users · assessments · attendance · grades · visitors",
+    blurb: "A school management system covering users, assessments, attendance, grades and visitors.",
+    summary: "A school management system built in Django and HTML for The Pinacle School.",
+    details: [
+      "Modules: users, assessments, attendance, grades (classes) and visitors.",
+      "Attendance covers staff and students. Staff attendance is connected to a biometric device.",
+    ],
+    stack: ["Django", "HTML", "Python"],
+    link: "",
   },
   {
-    title: "Job Portal",
-    text: "A job listing portal built with Laravel.",
-    stack: ["Laravel", "PHP", "MySQL"],
-    href: "https://github.com/he-who-must-not-be-nam3d/job-portal",
+    area: "School management",
+    title: "Nipashe School Management System",
+    client: "Nipashe Solutions",
+    status: "",
+    visual: "Flask + React",
+    blurb: "A school management system with a Flask back end and a React front end.",
+    summary: "A school management system built for Nipashe Solutions.",
+    details: ["Flask back end with a React front end."],
+    stack: ["Flask", "React", "Python"],
+    link: "",
+  },
+  {
+    area: "Travel booking",
+    title: "Vanvic Safari Booking System",
+    client: "Vanvic Safari Transport",
+    status: "In progress",
+    visual: "Django + Next.js",
+    blurb: "A travel booking system for a safari transport company. I also built their website.",
+    summary: "A travel booking system for Vanvic Safari Transport, currently being built.",
+    details: [
+      "Built with Django and Next.js.",
+      "I also designed and built the company's WordPress website.",
+    ],
+    stack: ["Django", "Next.js", "WordPress"],
+    link: "",
+  },
+  {
+    area: "Device management",
+    title: "Alcoblow Device Management Portal",
+    client: "Alcoblow Solutions Limited",
+    status: "",
+    visual: "Django + asyncio",
+    blurb: "A multi-tenant portal for managing breathalyser devices and their readings.",
+    summary: "A multi-tenant system for managing Z5 breathalyser devices. Each organization only sees its own data.",
+    details: [
+      "A Django portal for organizations, users, devices, employees, readings and reports.",
+      "A separate asyncio receiver that accepts device uploads, normalizes readings and suppresses duplicates.",
+      "A review queue for unmatched or duplicate readings, CSV reports and scripted deployment.",
+    ],
+    stack: ["Django", "asyncio", "MySQL / MariaDB", "Gunicorn", "systemd"],
+    link: "",
   },
 ];
 
-export const skills = [
-  { group: "Backend", items: ["Python", "Django", "asyncio", "PHP", "Laravel", "MySQL"] },
-  { group: "Frontend", items: ["React", "JavaScript", "HTML", "CSS", "Bootstrap"] },
-  { group: "Deployment", items: ["Linux VPS", "Nginx", "Gunicorn", "systemd", "Git"] },
+// Put each client's website address in `href` to show a "Visit site" link.
+// Put each client's website address in `href` to show a "Visit site" link.
+export const clients = [
+  {
+    name: "Vanvic Safari Transport",
+    kind: "WordPress website",
+    text: "Website for a 4x4 safari vehicle hire company in Nairobi, with a fleet section, Nairobi activities, safari routes, a blog and a booking form. I am also building their booking system.",
+    href: "https://vanvicsafaritransport.com/",
+  },
+  {
+    name: "Woodley Wild Adventures",
+    kind: "WordPress website",
+    text: "Website for a safari operator covering Kenya, Tanzania, Uganda and Rwanda, with tours by destination, quote requests and an online payment link.",
+    href: "https://woodleywildadventures.com/",
+  },
+  {
+    name: "Four Brothers Adventures",
+    kind: "WordPress website",
+    text: "Website for a Kenyan safari and tours operator, with tour packages, a safari-planning form, a blog and customer reviews.",
+    href: "https://fourbrothersadventures.com/",
+  },
+  {
+    name: "Shantec Systems Enterprise",
+    kind: "WordPress online shop",
+    text: "TecShop, Shantec's online marketplace, with a large product catalogue by category, a cart and a wishlist.",
+    href: "https://shantec.co.ke/",
+  },
+  {
+    name: "Jaramogi Honey",
+    kind: "WordPress online shop",
+    text: "Website and online shop for a beekeeping business, selling honey, hives and beekeeping equipment, and offering hive construction, preparation, inspection and honey harvesting.",
+    href: "https://jaramogi.com/",
+  },
 ];
 
-export const education = [
-  { title: "BSc Information Technology", place: "The Cooperative University of Kenya", when: "Fourth year" },
-  { title: "Certificate in Django", place: "Django certification", when: "Completed" },
+export const earlier = [
+  { title: "Moviehub", text: "A movie recommendation system with browsing and trailers.", stack: "PHP, JavaScript, CSS", href: "https://github.com/he-who-must-not-be-nam3d/Moviehub" },
+  { title: "Job Portal", text: "A job listing portal built with Laravel.", stack: "Laravel, PHP, MySQL", href: "https://github.com/he-who-must-not-be-nam3d/job-portal" },
+];
+
+export const experience = [
+  { when: "Now", title: "BSc Information Technology", place: "The Cooperative University of Kenya", note: "Fourth year." },
+  { when: "Completed", title: "Certificate in Django web development", place: "eMobilis Institute", note: "Django and React systems for schools and companies." },
+  { when: "Earlier", title: "PHP, Laravel and JavaScript projects", place: "Personal and coursework", note: "Moviehub and a Laravel job portal." },
+];
+
+export const toolbox = [
+  "Python", "Django", "Flask", "asyncio", "React", "Next.js", "JavaScript", "HTML", "CSS", "Bootstrap",
+  "WordPress", "PHP", "Laravel", "MySQL / MariaDB", "Gunicorn", "Nginx", "systemd", "Linux VPS", "Git",
 ];
